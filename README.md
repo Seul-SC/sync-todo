@@ -2,6 +2,17 @@
 
 Windows 和安卓两端同步的待办、笔记和提醒应用。当前版本 **1.2.2**。
 
+> **阶段性维护说明**　当前阶段开发已结束，暂停功能迭代。原云端服务不保证持续可用。建议先按自部署指南配置自己的后端，再从源码构建客户端。
+
+## 技术文档
+
+| 目的 | 入口 |
+|---|---|
+| 理解数据如何在两端同步 | [架构与同步](docs/architecture.md) |
+| 部署新服务、构建和验收 | [自部署指南](docs/deployment.md) · [数据库结构检查](supabase/verify.sql) |
+| 定位启动、同步和更新异常 | [排障指南](docs/troubleshooting.md) |
+| 了解产品取舍与实现变化 | [开发复盘](docs/retrospective.md) · [版本记录](CHANGELOG.md) |
+
 ## 这是什么
 
 用邮箱和密码登录后，待办和笔记会在电脑和手机之间同步。电脑端左侧是常驻栏，用来切换待办或笔记文件夹，右边显示内容。手机端是更简单的列表，也能查看、修改和新建笔记。
@@ -44,7 +55,7 @@ $env:FLUTTER_STORAGE_BASE_URL = "https://storage.flutter-io.cn"
 本项目使用自建 [Supabase](https://supabase.com)（官方 Docker 亦可）。
 
 1. 复制 `lib/config.example.dart` 为 `lib/config.dart`
-2. 把 `supabaseUrl` 改成你的服务地址，例如 `http://你的服务器:8000`
+2. 把 `supabaseUrl` 改成你的服务根地址，例如 `https://sync.example.com`
 3. 把 `supabaseAnonKey` 改成服务器 `.env` 里的 `ANON_KEY` 或 `SUPABASE_PUBLISHABLE_KEY`
 4. 不要写入 `SERVICE_ROLE_KEY` 或 `SUPABASE_SECRET_KEY`，也不要把已经填好密钥的 `config.dart` 提交到 Git
 
@@ -95,9 +106,9 @@ test/                    测试
 ## 这一版没有包含的
 
 - 仓库里不附带现成的安装包，需要自行构建
-- 没有域名和 HTTPS。如果服务器是 HTTP，安卓端已允许明文访问
+- 仓库不提供托管服务或证书。安卓工程允许明文访问，实际部署请使用 HTTPS。
 - 没有上应用商店，也没有找回密码
-- 应用内更新默认读取 Gitee 仓库的 `update/version.json`；自建部署时可在设置页把更新清单地址改成你自己的
+- 应用内更新默认读取 Gitee 仓库的 `update/version.json`。自行分发时，请核对 `lib/services/settings_service.dart` 中的默认地址和本地覆盖设置。
 
 ## 许可证
 
